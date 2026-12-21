@@ -764,6 +764,8 @@ function renderPedidos(){
                     ${pedido.email}
                 </div>
 
+                ${moradaAdmin(pedido)}
+
             </div>
 
             <div class="actions">
@@ -1203,6 +1205,17 @@ background:linear-gradient(90deg,#f59e0b,#f97316);
         "pedidosGrid"
     ).innerHTML = html;
 
+}
+
+function moradaAdmin(pedido){
+    const texto = String(pedido.morada || '').trim();
+    const codigos = texto.match(/\b[0-9]{4}-[0-9]{3}\b/g) || [];
+    const cp = codigos[codigos.length - 1] || '';
+    const rua = cp ? texto.replace(/\b[0-9]{4}-[0-9]{3}\b/g, c => c === cp ? '' : c).replace(/[,;\s]+$/, '').replace(/^[,;\s]+/, '').replace(/\s{2,}/g, ' ') : texto;
+    const seguro = document.createElement('span');
+    seguro.textContent = rua || 'Não indicada';
+    return '<div class="infoLine" style="overflow-wrap:anywhere"><span class="label">Morada:</span> ' + seguro.innerHTML + '</div>' +
+        '<div class="infoLine"><span class="label">Código postal:</span> ' + (cp || 'Não indicado') + '</div>';
 }
 
 function botoesCanva(pedido){
