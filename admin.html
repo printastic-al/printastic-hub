@@ -768,12 +768,7 @@ function renderPedidos(){
 
             <div class="actions">
 
-                <button
-                    class="btn"
-                    onclick="abrirCanva('${pedido.canvaLink}')"
-                >
-                    🎨 Canva
-                </button>
+                ${botoesCanva(pedido)}
 
                 <button
                     class="btn secondary"
@@ -1208,6 +1203,32 @@ background:linear-gradient(90deg,#f59e0b,#f97316);
         "pedidosGrid"
     ).innerHTML = html;
 
+}
+
+function botoesCanva(pedido){
+    const ref = String(pedido.pedidoID || '').trim();
+    const cliente = String(pedido.canvaLink || '').trim();
+    const links = [];
+    function botao(url, nome){
+        const a = document.createElement('a');
+        a.className = 'btn';
+        a.style.cssText = 'flex:1 1 155px;text-decoration:none;text-align:center;font-size:14px';
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = nome;
+        links.push(a.outerHTML);
+    }
+    if (cliente) {
+        try {
+            const url = new URL(cliente);
+            if (url.protocol === 'https:') botao(url.href, 'Canva do cliente');
+        } catch (_) {}
+    }
+    if (String(pedido.uploads || '').trim() && /^Pedido-[A-Za-z0-9_-]+$/.test(ref)) {
+        botao('https://www.canva.com/s/designs?query=' + encodeURIComponent(ref), 'Ver plano no Canva');
+    }
+    return links.join('');
 }
 
 function abrirCanva(link){
