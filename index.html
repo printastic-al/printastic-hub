@@ -1171,10 +1171,14 @@ Fechar
 
                             <input 
                                 type="text"
-                                id="morada"
+                                id="morada" autocomplete="address-line1" pattern=".*[^ ]+.*"
                                 required
                             >
 
+                        </div>
+                        <div class="field full">
+                            <label for="cp">Código postal (obrigatório)</label>
+                            <input id="cp" autocomplete="postal-code" inputmode="numeric" placeholder="1234-567" required pattern="[0-9]{4}-?[0-9]{3}" title="Indica o código postal no formato 1234-567" oninput="this.value=this.value.replace(/^([0-9]{4})[ ]?([0-9]{1,3})$/,'$1-$2')">
                         </div>
 
                     </div>
@@ -1749,7 +1753,7 @@ document.getElementById(
         nome:document.getElementById("nome").value,
         telemovel:document.getElementById("telemovel").value,
         email:document.getElementById("email").value,
-        morada:document.getElementById("morada").value,
+        morada:document.getElementById("morada").value.trim()+", "+document.getElementById("cp").value.replace(/^([0-9]{4})([0-9]{3})$/,"$1-$2"),
         tipoPedido:document.getElementById("tipoPedido").value,
         observacoes:document.getElementById("observacoes").value,
         canvaLink:document.getElementById("canvaLink").value,
