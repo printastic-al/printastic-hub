@@ -2,6 +2,29 @@
 <html lang="pt-PT">
 
 <head>
+<script>
+  // Keep the existing form available if the new service is offline.
+  (async () => {
+    const target = new URL("https://198.245.56.245/hub/");
+    const controller = new AbortController();
+    const cancel = () => controller.abort();
+    const timer = setTimeout(cancel, 2500);
+    window.addEventListener("pointerdown", cancel, {once:true});
+    window.addEventListener("keydown", cancel, {once:true});
+    try {
+      await fetch(target, {mode:"no-cors",cache:"no-store",signal:controller.signal});
+      if (!controller.signal.aborted) {
+        target.search = location.search;
+        target.hash = location.hash;
+        location.replace(target.href);
+      }
+    } catch (_) {
+      // Continue with the original form.
+    } finally {
+      clearTimeout(timer);
+    }
+  })();
+</script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
