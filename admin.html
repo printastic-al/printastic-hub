@@ -1238,8 +1238,12 @@ function botoesCanva(pedido){
             if (url.protocol === 'https:') botao(url.href, 'Canva do cliente');
         } catch (_) {}
     }
-    if (String(pedido.uploads || '').trim() && /^Pedido-[A-Za-z0-9_-]+$/.test(ref)) {
-        botao('https://www.canva.com/s/designs?query=' + encodeURIComponent(ref), 'Ver plano no Canva');
+    const ficheiros = String(pedido.uploads || '');
+    const lote = ficheiros.match(/https:\/\/198\.245\.56\.245\/hub\/ficheiros\/([a-f0-9]{48})\/original-/);
+    if (lote && /^Pedido-[A-Za-z0-9]+$/.test(ref)) {
+        botao('https://198.245.56.245/hub/editor/' + ref + '/' + lote[1], 'Abrir plano no Canva');
+    } else if (ref === 'Pedido-TF36XA' && ficheiros) {
+        botao('https://198.245.56.245/hub/editor/' + ref + '/3b7752c9e1ed07ddb28fcb22a4cfa4b09c1e2e866905634463a6e2f71e4b760c', 'Abrir plano no Canva');
     }
     return links.join('');
 }
